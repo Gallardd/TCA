@@ -2,10 +2,12 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
 import "./App.css";
 import Navbar from "./components/Navbar/Navbar";
+
 import Home from "./pages/Home/Home";
 import Categories from "./pages/Categories/Categories";
 import Rewind from "./pages/Rewind/Rewind";
 import About from "./pages/About/About";
+import Results from "./pages/Results/Results";
 
 function App() {
 	return (
@@ -22,6 +24,7 @@ function App() {
 							<Route path="/categorias" element={<Categories />} />
 							<Route path="/about" element={<About />} />
 							<Route path="/rewind" element={<Rewind />} />
+							<Route path="/resultados" element={<Results />} />
 						</Routes>
 					</div>
 				</div>
