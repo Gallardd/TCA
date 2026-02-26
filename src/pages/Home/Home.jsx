@@ -1,12 +1,12 @@
-import { Link } from "react-router-dom";
+
+import { useEffect, useState } from "react";
 
 function Home() {
 	return (
 		<div className="max-w-7xl mx-auto px-8 py-12">
 			<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-				{/* Columna Izquierda - Video y Botones */}
+				{/* Columna Izquierda - Video */}
 				<div className="flex flex-col gap-8">
-					{/* Video de YouTube */}
 					<div className="aspect-video w-full rounded-lg overflow-hidden shadow-2xl">
 						<iframe
 							className="w-full h-full"
@@ -17,50 +17,7 @@ function Home() {
 							allowFullScreen
 						/>
 					</div>
-
-					{/* Sección Vota Ya */}
-					<div className="flex flex-col items-center gap-6">
-						<h2 className="font-gellix text-4xl md:text-5xl text-white uppercase tracking-widest">
-							Vota Ya
-						</h2>
-						
-						{/* Botones de votación */}
-						<div className="flex flex-row gap-4">
-							<Link
-								to="/categorias?type=streamers"
-								className="flex flex-col items-center justify-center gap-2 w-36 h-32 bg-black/30 border-2 border-primary rounded-lg hover:bg-primary/20 transition-all group"
-							>
-								<svg 
-									className="w-12 h-12 text-primary group-hover:scale-110 transition-transform" 
-									viewBox="0 0 24 24" 
-									fill="currentColor"
-								>
-									<path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
-								</svg>
-								<span className="font-gellix text-lg text-white uppercase tracking-wider">
-									Streamers
-								</span>
-							</Link>
-
-							<Link
-								to="/categorias?type=juegos"
-								className="flex flex-col items-center justify-center gap-2 w-36 h-32 bg-black/30 border-2 border-primary rounded-lg hover:bg-primary/20 transition-all group"
-							>
-								<svg 
-									className="w-12 h-12 text-primary group-hover:scale-110 transition-transform" 
-									viewBox="0 0 24 24" 
-									fill="currentColor"
-								>
-									<path d="M21.58 16.09l-1.09-7.66C20.21 6.46 18.52 5 16.53 5H7.47C5.48 5 3.79 6.46 3.51 8.43l-1.09 7.66C2.2 17.63 3.39 19 4.94 19c.68 0 1.32-.27 1.8-.75L9 16h6l2.25 2.25c.48.48 1.13.75 1.8.75 1.56 0 2.75-1.37 2.53-2.91zM11 11H9v2H8v-2H6v-1h2V8h1v2h2v1zm4-1c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm2 3c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
-								</svg>
-								<span className="font-gellix text-lg text-white uppercase tracking-wider">
-									Juegos
-								</span>
-							</Link>
-						</div>
-					</div>
 				</div>
-
 				{/* Columna Derecha - Logo y Texto */}
 				<div className="flex flex-col items-center lg:items-start gap-8">
 					{/* Logo */}
@@ -76,8 +33,6 @@ function Home() {
 							<p className="text-4xl uppercase tracking-wider font-bold">Awards</p>
 						</div>
 					</div>
-
-					{/* Texto de presentación */}
 					<div className="font-louis text-white text-lg leading-relaxed space-y-4">
 						<p>
 							"<span className="text-primary font-bold">THE CHINCHILLA AWARDS</span>" nació como un 
@@ -86,14 +41,68 @@ function Home() {
 							la comunidad día a día.
 						</p>
 						<p>
-							Vos también sos parte del evento. Tu voto ayuda a reconocer el trabajo, la constancia y 
-							el impacto de cada <span className="text-primary">Creador de Contenido</span>.
-						</p>
-						<p>
-							<span className="text-secondary font-bold">MUCHAS GRACIAS</span> por hacer esto posible.
+							¡Gracias a todos por participar y ser parte de esta celebración! Te esperamos en la transmisión en vivo para conocer a los ganadores.
 						</p>
 					</div>
 				</div>
+			</div>
+			{/* Bloque de agradecimiento y evento centrado debajo de las columnas */}
+			<div className="w-full flex justify-center mt-12">
+				<div className="flex flex-col items-center gap-8 bg-black/40 rounded-xl p-8 shadow-xl w-full max-w-3xl md:w-3/5 lg:w-7/12">
+					<h2 className="font-gellix text-4xl md:text-5xl text-primary uppercase tracking-widest text-center">
+						¡Gracias por votar!
+					</h2>
+					<p className="text-white text-lg md:text-xl text-center w-full">
+						Las votaciones han finalizado.<br/>
+						Te esperamos para la transmisión en vivo de la premiación.
+					</p>
+					<CountdownEvento />
+					<a
+						href="https://www.twitch.tv/gallardd"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="mt-2 px-8 py-3 bg-primary text-black font-bold rounded-lg text-xl shadow-lg hover:bg-secondary hover:text-white transition-colors"
+					>
+						Ver evento en Twitch
+					</a>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+// Componente contador regresivo
+function CountdownEvento() {
+	// Fecha objetivo: 28/02/2026 17:00 GMT-3 (Argentina)
+	const target = new Date("2026-02-28T17:00:00-03:00").getTime();
+	const [timeLeft, setTimeLeft] = useState(target - Date.now());
+
+	useEffect(() => {
+		const interval = setInterval(() => {
+			setTimeLeft(target - Date.now());
+		}, 1000);
+		return () => clearInterval(interval);
+	}, [target]);
+
+	if (timeLeft <= 0) {
+		return (
+			<div className="text-2xl text-primary font-bold text-center">¡El evento está en vivo!</div>
+		);
+	}
+
+	const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+	const hours = Math.floor((timeLeft / (1000 * 60 * 60)) % 24);
+	const minutes = Math.floor((timeLeft / (1000 * 60)) % 60);
+	const seconds = Math.floor((timeLeft / 1000) % 60);
+
+	return (
+		<div className="flex flex-col items-center">
+			<span className="text-white text-lg mb-2">Faltan para el evento:</span>
+			<div className="flex gap-4 text-3xl font-mono text-primary">
+				<span>{days}d</span>
+				<span>{hours}h</span>
+				<span>{minutes}m</span>
+				<span>{seconds}s</span>
 			</div>
 		</div>
 	);
